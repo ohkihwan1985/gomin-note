@@ -82,6 +82,8 @@ function renderHead({ title, description, canonical, ogType = 'website', ogImage
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(image)}">
   <script>(function(){try{var t=localStorage.getItem('gomin-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ2HZSKMZT"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RJ2HZSKMZT',{allow_google_signals:false});</script>
   ${ldScripts}
 </head>`;
 }

@@ -321,7 +321,7 @@ for (const [rel, html] of htmlCache) {
       if (href && !/^https?:/i.test(href)) assetRefs.push(href);
     }
   }
-  for (const m of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)) assetRefs.push(m[1]);
+  for (const m of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)) { if (!/^https?:/i.test(m[1])) assetRefs.push(m[1]); }
   for (const m of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/gi)) assetRefs.push(m[1]);
   for (const ref of assetRefs) {
     const clean = ref.split('?')[0];
