@@ -60,6 +60,8 @@ function renderHead({ title, description, canonical, ogType = 'website', ogImage
   ${keywords.length ? `<meta name="keywords" content="${esc(keywords.join(', '))}">` : ''}
   <link rel="canonical" href="${esc(canonical)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-site-verification" content="8LezTjgLJE50zZXEq3UnXLIFCmqp2qGHpsBaGXCkC64">
+  <meta name="naver-site-verification" content="c85678132896c4e5cf7edc680066eb26f594cc63">
   <meta name="author" content="${esc(site.author)}">
   <meta name="theme-color" content="#14121B">
   <meta name="color-scheme" content="light dark">
