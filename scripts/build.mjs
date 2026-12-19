@@ -92,11 +92,11 @@ function renderHead({ title, description, canonical, ogType = 'website', ogImage
 
 /* ------------------------------- header / footer ------------------------------- */
 function renderHeader({ base = '', current = 'home' }) {
-  const home = `${base}index.html`;
+  const home = base || './';
   const cats = categories
     .map(
       (c) =>
-        `<a class="nav-link" href="${base}index.html?cat=${c.key}#articles">${esc(c.chip)}</a>`,
+        `<a class="nav-link" href="${base}?cat=${c.key}#articles">${esc(c.chip)}</a>`,
     )
     .join('');
   return `<a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -121,17 +121,18 @@ function renderHeader({ base = '', current = 'home' }) {
 }
 
 function renderFooter({ base = '' }) {
+  const home = base || './';
   const links = articles
     .map(
       (a) =>
-        `<li><a href="${base}articles/${a.slug}.html">${esc(a.title)}</a></li>`,
+        `<li><a href="${base}articles/${a.slug}">${esc(a.title)}</a></li>`,
     )
     .join('');
   return `<footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand brand--footer" href="${base}index.html" aria-label="${esc(site.name)} 홈">
+        <a class="brand brand--footer" href="${home}" aria-label="${esc(site.name)} 홈">
           ${LOGO_MARK}
           <span class="brand-text"><span class="brand-name">${esc(site.name)}</span><span class="brand-tag">${esc(site.tagline)}</span></span>
         </a>
@@ -230,7 +231,7 @@ function buildIndex() {
           <span class="badge" data-cat="${a.category}">${ICONS[a.category]}<span>${esc(a.categoryLabel)}</span></span>
           <span class="pick-rank" aria-hidden="true">0${i + 1}</span>
         </div>
-        <h3 class="pick-title"><a href="articles/${a.slug}.html">${esc(a.title)}</a></h3>
+        <h3 class="pick-title"><a href="articles/${a.slug}">${esc(a.title)}</a></h3>
         <p class="pick-dek">${esc(a.dek)}</p>
         <div class="pick-foot">
           <span class="meta-item">약 ${a.readMinutes}분</span>
@@ -256,10 +257,10 @@ function buildIndex() {
           <span class="card-time">약 ${a.readMinutes}분</span>
         </div>
         <div class="card-art" data-cat="${a.category}" aria-hidden="true">${cardCover(a)}</div>
-        <h3 class="card-title"><a href="articles/${a.slug}.html">${esc(a.title)}</a></h3>
+        <h3 class="card-title"><a href="articles/${a.slug}">${esc(a.title)}</a></h3>
         <p class="card-dek">${esc(a.dek)}</p>
         <div class="card-foot">
-          <a class="card-read" href="articles/${a.slug}.html">고민 노트 읽기 ${ARROW}</a>
+          <a class="card-read" href="articles/${a.slug}">고민 노트 읽기 ${ARROW}</a>
           <a class="card-cta" href="${esc(paljagochi.askUrl(a.id, a.slug))}" target="_blank" rel="noopener">생일로 확인하기</a>
         </div>
       </article>`;
@@ -285,7 +286,7 @@ function buildIndex() {
       itemListElement: rest.map((a, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: abs(`/articles/${a.slug}.html`),
+        url: abs(`/articles/${a.slug}`),
         name: a.title,
       })),
     },
@@ -435,7 +436,7 @@ ${renderFooter({ base: '' })}
 
 /* ------------------------------- article ------------------------------- */
 function buildArticle(a) {
-  const canonical = abs(`/articles/${a.slug}.html`);
+  const canonical = abs(`/articles/${a.slug}`);
   const cat = categoryByKey[a.category];
   const midSplit = a.bodyBefore.includes('<!--MID-->')
     ? a.bodyBefore.split('<!--MID-->')
@@ -465,7 +466,7 @@ ${renderCta({ id: a.id, slug: a.slug, variant: 'bottom', lead: a.ctaLead })}`;
     .map(
       (r) => `<article class="related-card" data-cat="${r.category}">
         <span class="badge" data-cat="${r.category}">${ICONS[r.category]}<span>${esc(r.categoryLabel)}</span></span>
-        <h3><a href="../articles/${r.slug}.html">${esc(r.title)}</a></h3>
+        <h3><a href="../articles/${r.slug}">${esc(r.title)}</a></h3>
         <p>${esc(r.dek)}</p>
         <span class="related-more">읽어보기 ${ARROW}</span>
       </article>`,
@@ -528,8 +529,8 @@ ${renderHeader({ base: '../', current: 'article' })}
   <div class="container breadcrumb-wrap">
     <nav class="breadcrumb" aria-label="현재 위치">
       <ol>
-        <li><a href="../index.html">고민노트</a></li>
-        <li><a href="../index.html?cat=${a.category}#articles">${esc(a.categoryLabel)}</a></li>
+        <li><a href="../">고민노트</a></li>
+        <li><a href="../?cat=${a.category}#articles">${esc(a.categoryLabel)}</a></li>
         <li aria-current="page">${esc(a.title)}</li>
       </ol>
     </nav>
@@ -627,7 +628,7 @@ ${renderHeader({ base: '/', current: 'article' })}
   <p class="section-kicker">404 · LOST NOTE</p>
   <h1>이 고민 노트는<br>어디로 갔을까요</h1>
   <p>주소가 바뀌었거나, 아직 쓰지 않은 글이에요. 고민노트 홈에서 오늘의 고민을 다시 골라보세요.</p>
-  <a class="btn btn--dark" href="/index.html">고민노트 홈으로 ${ARROW}</a>
+  <a class="btn btn--dark" href="/">고민노트 홈으로 ${ARROW}</a>
 </main>
 ${renderFooter({ base: '/' })}
 </body>
@@ -641,7 +642,7 @@ function buildSitemap() {
     `<url><loc>${site.origin}/</loc><lastmod>${articles[0].modified}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
     ...articles.map(
       (a) =>
-        `<url><loc>${abs(`/articles/${a.slug}.html`)}</loc><lastmod>${a.modified}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
+        `<url><loc>${abs(`/articles/${a.slug}`)}</loc><lastmod>${a.modified}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
     ),
   ].join('\n  ');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -664,8 +665,8 @@ function buildFeed() {
     .map(
       (a) => `    <item>
       <title>${esc(a.title)}</title>
-      <link>${abs(`/articles/${a.slug}.html`)}</link>
-      <guid isPermaLink="true">${abs(`/articles/${a.slug}.html`)}</guid>
+      <link>${abs(`/articles/${a.slug}`)}</link>
+      <guid isPermaLink="true">${abs(`/articles/${a.slug}`)}</guid>
       <pubDate>${rfc822(a.published)}</pubDate>
       <category>${esc(a.categoryLabel)}</category>
       <description>${esc(a.description)}</description>
@@ -689,7 +690,7 @@ ${items}
 
 function buildLlms() {
   const lines = articles
-    .map((a) => `- [${a.title}](${abs(`/articles/${a.slug}.html`)}): ${a.description}`)
+    .map((a) => `- [${a.title}](${abs(`/articles/${a.slug}`)}): ${a.description}`)
     .join('\n');
   return `# ${site.name} (${site.nameEn})
 

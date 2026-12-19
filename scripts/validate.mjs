@@ -265,7 +265,8 @@ for (const [rel, html] of htmlCache) {
     if (!list || !Array.isArray(list.itemListElement) || list.itemListElement.length !== 6) fail(`${rel}: ItemList(6개) JSON-LD가 없어요.`);
     else {
       for (const it of list.itemListElement) {
-        if (!it.url || !existsSync(join(ROOT, it.url.slice(site.origin.length)))) fail(`${rel}: ItemList 항목 URL이 존재하지 않아요 → ${it.url}`);
+        const p = it.url ? join(ROOT, it.url.slice(site.origin.length)) : '';
+        if (!it.url || !(existsSync(p) || existsSync(`${p}.html`))) fail(`${rel}: ItemList 항목 URL이 존재하지 않아요 → ${it.url}`);
       }
     }
     if (!/<section[^>]*id="articles"/.test(html)) fail(`${rel}: 아티클 목록 섹션이 없어요.`);
@@ -302,12 +303,15 @@ for (const [rel, html] of htmlCache) {
       fail(`${rel}: 루트 밖을 가리키는 링크 → ${href}`);
       continue;
     }
-    if (!existsSync(target)) {
+    // Cloudflare Pages 클린 URL: 확장자 없는 주소는 같은 이름의 .html 파일로 이어진다
+    let targetFile = target;
+    if (!existsSync(targetFile) && existsSync(`${targetFile}.html`)) targetFile = `${targetFile}.html`;
+    if (!existsSync(targetFile)) {
       fail(`${rel}: 깨진 내부 링크 → ${href}`);
       continue;
     }
-    if (hashPart && htmlCache.has(relative(ROOT, target))) {
-      const targetRel = relative(ROOT, target);
+    if (hashPart && htmlCache.has(relative(ROOT, targetFile))) {
+      const targetRel = relative(ROOT, targetFile);
       if (!pageIds[targetRel]?.has(hashPart)) fail(`${rel}: 링크 ${href} 의 앵커 #${hashPart} 대상이 없어요.`);
     }
   }
@@ -454,7 +458,7 @@ if (!existsSync(sitemapPath)) fail('sitemap.xml이 없어요.');
 else {
   const sm = readFileSync(sitemapPath, 'utf8');
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const expected = [`${site.origin}/`, ...articles.map((a) => `${site.origin}/articles/${a.slug}.html`)];
+  const expected = [`${site.origin}/`, ...articles.map((a) => `${site.origin}/articles/${a.slug}`)];
   if (locs.length !== 7) fail(`sitemap URL 개수가 7개가 아니에요(${locs.length}).`);
   for (const loc of expected) if (!locs.includes(loc)) fail(`sitemap에 빠진 URL: ${loc}`);
   for (const loc of locs) if (!expected.includes(loc)) fail(`sitemap에 불필요한 URL: ${loc}`);
@@ -475,13 +479,13 @@ else {
   const fd = readFileSync(feedPath, 'utf8');
   const items = fd.match(/<item>/g) || [];
   if (items.length !== 6) fail(`feed.xml item 개수가 6개가 아니에요(${items.length}).`);
-  for (const a of articles) if (!fd.includes(`${site.origin}/articles/${a.slug}.html`)) fail(`feed.xml에 ${a.slug} 누락`);
+  for (const a of articles) if (!fd.includes(`${site.origin}/articles/${a.slug}`)) fail(`feed.xml에 ${a.slug} 누락`);
 }
 const llmsPath = join(ROOT, 'llms.txt');
 if (!existsSync(llmsPath)) warn('llms.txt가 없어요.');
 else {
   const ll = readFileSync(llmsPath, 'utf8');
-  for (const a of articles) if (!ll.includes(`${site.origin}/articles/${a.slug}.html`)) fail(`llms.txt에 ${a.slug} 누락`);
+  for (const a of articles) if (!ll.includes(`${site.origin}/articles/${a.slug}`)) fail(`llms.txt에 ${a.slug} 누락`);
 }
 
 /* ------------------------------ 결과 ------------------------------ */
