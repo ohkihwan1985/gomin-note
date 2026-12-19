@@ -3,6 +3,8 @@ export default {
   slug: 'health-sleep',
   category: 'health',
   eyebrow: 'REST · SLEEP',
+  coverNum: '09',
+  coverCaption: '수면 리듬',
   categoryLabel: '수면 · 리듬',
   title: '요즘 잠을 늦게 자서 하루 종일 피곤할 때, 수면 리듬 잡는 3단계',
   dek: '새벽 두 시까지 폰을 들고 있다가 아침에 후회하는 밤, 리듬은 의지가 아니라 순서로 돌아와요.',

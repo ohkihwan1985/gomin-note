@@ -3,6 +3,8 @@ export default {
   slug: 'work-quit',
   category: 'work',
   eyebrow: 'WORK · QUIT',
+  coverNum: '08',
+  coverCaption: '퇴사 시기',
   categoryLabel: '일 · 퇴사',
   title: '일이 너무 안 맞아서 그만두고 싶을 때, 퇴사 시기 정하는 기준',
   dek: '출근길 발걸음이 무거운 밤, “지금 나가는 게 맞나”보다 먼저 나눠 봐야 할 세 가지.',

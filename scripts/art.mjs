@@ -233,6 +233,8 @@ export function cardCover(a) {
   const key = COVER_SCENES[a.category] ? a.category : 'love';
   const p = `cv-${a.slug || key}`;
   const meta = COVER_META[key];
+  const num = a.coverNum || meta.num;
+  const caption = a.coverCaption || meta.caption;
   const eyebrow = String(a.eyebrow || '').toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return `<svg class="card-cover" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false">
     <defs>
@@ -261,10 +263,10 @@ export function cardCover(a) {
     ${COVER_SCENES[key](p)}
     <g class="cv-type">
       <text x="26" y="35" class="cv-en">${eyebrow}</text>
-      <text x="374" y="35" class="cv-en" text-anchor="end">NO. ${meta.num}</text>
+      <text x="374" y="35" class="cv-en" text-anchor="end">NO. ${num}</text>
       <line x1="26" y1="45" x2="64" y2="45" stroke="var(--cat)" stroke-opacity=".55" stroke-width="1.6"/>
-      <text x="24" y="188" class="cv-kr">${meta.caption}</text>
-      <text x="382" y="192" class="cv-num" text-anchor="end">${meta.num}</text>
+      <text x="24" y="188" class="cv-kr">${caption}</text>
+      <text x="382" y="192" class="cv-num" text-anchor="end">${num}</text>
     </g>
   </svg>`;
 }

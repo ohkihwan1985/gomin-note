@@ -3,6 +3,8 @@ export default {
   slug: 'people-family',
   category: 'people',
   eyebrow: 'PEOPLE · FAMILY',
+  coverNum: '10',
+  coverCaption: '가족 대화',
   categoryLabel: '가족 · 진로',
   title: '엄마랑 진로 문제로 크게 싸웠을 때, 대화를 다시 여는 법',
   dek: '“다 너를 위한 말인데”와 “내 인생은 내가 알아서”가 부딪힌 밤, 이기고 지는 싸움을 접는 순서.',

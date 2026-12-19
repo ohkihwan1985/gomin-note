@@ -3,6 +3,8 @@ export default {
   slug: 'love-confess',
   category: 'love',
   eyebrow: 'LOVE · CONFESS',
+  coverNum: '07',
+  coverCaption: '고백 타이밍',
   categoryLabel: '연애 · 썸',
   title: '두 달째 썸인데 이번 달에 고백해도 될까? 고백 타이밍 보는 3가지 신호',
   dek: '카톡 주고받는 시간이 길어질수록 용기는 오히려 줄어드는 밤, 타이밍부터 정해 두면 마음이 편해져요.',
