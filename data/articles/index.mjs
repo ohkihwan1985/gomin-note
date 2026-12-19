@@ -4,8 +4,12 @@ import moneyLeak from './money-leak.mjs';
 import moveHouse from './move-house.mjs';
 import peopleFriend from './people-friend.mjs';
 import healthBurnout from './health-burnout.mjs';
+import loveConfess from './love-confess.mjs';
+import workQuit from './work-quit.mjs';
+import healthSleep from './health-sleep.mjs';
+import peopleFamily from './people-family.mjs';
 
-export const articles = [loveReunion, workChange, moneyLeak, moveHouse, peopleFriend, healthBurnout].sort(
+export const articles = [loveReunion, workChange, moneyLeak, moveHouse, peopleFriend, healthBurnout, loveConfess, workQuit, healthSleep, peopleFamily].sort(
   (a, b) => a.rank - b.rank,
 );
 

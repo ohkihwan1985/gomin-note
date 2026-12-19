@@ -103,7 +103,7 @@ async function main() {
         title: a.title,
         catKey: a.category,
         catLabel: `${cat.en} · 약 ${a.readMinutes}분`,
-        meta: `2026. 12. 18 · ${site.name}`,
+        meta: `${a.published.replaceAll('-', '. ')} · ${site.name}`,
       }),
       { waitUntil: 'load' },
     );

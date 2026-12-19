@@ -231,7 +231,7 @@ const COVER_SCENES = {
 
 export function cardCover(a) {
   const key = COVER_SCENES[a.category] ? a.category : 'love';
-  const p = `cv-${key}`;
+  const p = `cv-${a.slug || key}`;
   const meta = COVER_META[key];
   const eyebrow = String(a.eyebrow || '').toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return `<svg class="card-cover" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false">

@@ -391,7 +391,7 @@ ${renderHeader({ base: '', current: 'home' })}
         <input id="searchInput" type="search" placeholder="고민 검색 (예: 재회, 이직)" autocomplete="off" spellcheck="false">
       </label>
     </div>
-    <p class="filter-count" id="filterCount" role="status" aria-live="polite">전체 6개의 고민 노트</p>
+    <p class="filter-count" id="filterCount" role="status" aria-live="polite">전체 ${articles.length}개의 고민 노트</p>
     <div class="card-grid" id="cardGrid">
       ${cards}
     </div>

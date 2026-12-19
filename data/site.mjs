@@ -38,6 +38,10 @@ export const paljagochi = {
     'move-house': '전세 계약이 끝나서 이사해야 해. 언제 옮기는 게 좋을까?',
     'people-friend': '오래된 친구랑 자꾸 서운한 일이 생겨. 거리를 둬야 할까?',
     'health-burnout': '번아웃이 와서 아무것도 하기 싫어. 언제쯤 회복될까?',
+    'love-confess': '두 달째 썸인데 이번 달에 고백해도 될까?',
+    'work-quit': '일이 너무 안 맞아서 그만두고 싶어. 언제 나가는 게 좋을까?',
+    'health-sleep': '요즘 잠을 늦게 자서 하루 종일 피곤해. 리듬을 어떻게 잡지?',
+    'people-family': '엄마랑 진로 문제로 크게 싸웠어. 어떻게 풀어야 할까?',
   },
   topicPath: (id) => `/q/${id}`,
   /**

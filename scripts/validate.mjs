@@ -262,7 +262,7 @@ for (const [rel, html] of htmlCache) {
   if (isIndex) {
     if (!ldTypes.includes('WebSite')) fail(`${rel}: WebSite JSON-LD가 없어요.`);
     const list = lds.find((x) => x['@type'] === 'ItemList');
-    if (!list || !Array.isArray(list.itemListElement) || list.itemListElement.length !== 6) fail(`${rel}: ItemList(6개) JSON-LD가 없어요.`);
+    if (!list || !Array.isArray(list.itemListElement) || list.itemListElement.length !== 10) fail(`${rel}: ItemList(10개) JSON-LD가 없어요.`);
     else {
       for (const it of list.itemListElement) {
         const p = it.url ? join(ROOT, it.url.slice(site.origin.length)) : '';
@@ -274,7 +274,7 @@ for (const [rel, html] of htmlCache) {
     const need = ['all', ...categories.map((c) => c.key)];
     for (const k of need) if (!filterButtons.includes(k)) fail(`${rel}: 카테고리 필터 버튼 ${k} 없음`);
     const cards = html.match(/class="article-card"/g) || [];
-    if (cards.length !== 6) fail(`${rel}: article-card가 6개가 아니에요(${cards.length}).`);
+    if (cards.length !== 10) fail(`${rel}: article-card가 10개가 아니에요(${cards.length}).`);
     const picks = html.match(/class="pick-card"/g) || [];
     if (picks.length !== 3) fail(`${rel}: pick-card가 3개가 아니에요(${picks.length}).`);
     if (!/id="searchInput"/.test(html)) fail(`${rel}: 검색 입력이 없어요.`);
@@ -359,7 +359,7 @@ for (const [rel, html] of htmlCache) {
     const us = u.searchParams.get('utm_source');
     const um = u.searchParams.get('utm_medium');
     const uc = u.searchParams.get('utm_content');
-    if (!q || !allowedQids.has(q)) fail(`${rel}: CTA의 q 값이 승인된 6개 고민이 아니에요 → ${href}`);
+    if (!q || !allowedQids.has(q)) fail(`${rel}: CTA의 q 값이 승인된 10개 고민이 아니에요 → ${href}`);
     if (us !== 'gomin_mag') fail(`${rel}: utm_source가 gomin_mag가 아니에요 → ${href}`);
     if (um !== 'article') fail(`${rel}: utm_medium이 article이 아니에요 → ${href}`);
     if (!uc || !slugSet.has(uc)) fail(`${rel}: utm_content가 글 slug가 아니에요 → ${href}`);
@@ -433,8 +433,8 @@ for (const [rel, html] of htmlCache) {
 }
 
 /* ------------------------------ 데이터·목록 정합성 ------------------------------ */
-if (articles.length !== 6) fail(`글이 6개가 아니에요(${articles.length}).`);
-const requiredIds = ['love-reunion', 'work-change', 'money-leak', 'move-house', 'people-friend', 'health-burnout'];
+if (articles.length !== 10) fail(`글이 10개가 아니에요(${articles.length}).`);
+const requiredIds = ['love-reunion', 'work-change', 'money-leak', 'move-house', 'people-friend', 'health-burnout', 'love-confess', 'work-quit', 'health-sleep', 'people-family'];
 for (const id of requiredIds) {
   if (!articles.find((a) => a.id === id)) fail(`승인된 고민 id 누락: ${id}`);
 }
@@ -459,7 +459,7 @@ else {
   const sm = readFileSync(sitemapPath, 'utf8');
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const expected = [`${site.origin}/`, ...articles.map((a) => `${site.origin}/articles/${a.slug}`)];
-  if (locs.length !== 7) fail(`sitemap URL 개수가 7개가 아니에요(${locs.length}).`);
+  if (locs.length !== 11) fail(`sitemap URL 개수가 11개가 아니에요(${locs.length}).`);
   for (const loc of expected) if (!locs.includes(loc)) fail(`sitemap에 빠진 URL: ${loc}`);
   for (const loc of locs) if (!expected.includes(loc)) fail(`sitemap에 불필요한 URL: ${loc}`);
   if ((sm.match(/<url>/g) || []).length !== locs.length) fail('sitemap <url> 개수가 <loc> 개수와 달라요.');
@@ -478,7 +478,7 @@ if (!existsSync(feedPath)) fail('feed.xml이 없어요.');
 else {
   const fd = readFileSync(feedPath, 'utf8');
   const items = fd.match(/<item>/g) || [];
-  if (items.length !== 6) fail(`feed.xml item 개수가 6개가 아니에요(${items.length}).`);
+  if (items.length !== 10) fail(`feed.xml item 개수가 10개가 아니에요(${items.length}).`);
   for (const a of articles) if (!fd.includes(`${site.origin}/articles/${a.slug}`)) fail(`feed.xml에 ${a.slug} 누락`);
 }
 const llmsPath = join(ROOT, 'llms.txt');
