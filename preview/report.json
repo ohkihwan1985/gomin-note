@@ -1,0 +1,174 @@
+{
+  "generatedAt": "2026-12-19T05:59:26.702Z",
+  "files": [
+    "/workspace/downloads/saju-mag-preview-mobile.png",
+    "/workspace/downloads/saju-mag-preview-mobile-fold.png",
+    "/workspace/downloads/saju-mag-preview-article-mobile.png",
+    "/workspace/downloads/saju-mag-preview-article-check-mobile.png",
+    "/workspace/downloads/saju-mag-preview-article-cta-mobile.png",
+    "/workspace/downloads/saju-mag-preview-article-mobile-dark.png",
+    "/workspace/downloads/saju-mag-preview-desktop.png",
+    "/workspace/downloads/saju-mag-preview-desktop-fold.png",
+    "/workspace/downloads/saju-mag-preview-desktop-dark.png",
+    "/workspace/downloads/saju-mag-preview-article-desktop.png"
+  ],
+  "checks": [
+    {
+      "name": "모바일 전체 페이지 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-mobile.png (2574KB)"
+    },
+    {
+      "name": "모바일 첫 화면(390×844) 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-mobile-fold.png"
+    },
+    {
+      "name": "필터 초기 상태: 카드 6개 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "카테고리 필터(이직)",
+      "ok": true,
+      "detail": "카드 1개 · \"이직 1개의 고민 노트\""
+    },
+    {
+      "name": "필터 결과·주소 반영",
+      "ok": true,
+      "detail": "articles/work-change.html · ?cat=work"
+    },
+    {
+      "name": "검색(재회)",
+      "ok": true,
+      "detail": "카드 1개"
+    },
+    {
+      "name": "검색 결과 없음 상태",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "필터 초기화",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 글 첫 화면 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-article-mobile.png"
+    },
+    {
+      "name": "셀프 체크 2문항 선택",
+      "ok": true,
+      "detail": "2 / 3 · 문구 바뀜"
+    },
+    {
+      "name": "셀프 체크 3문항 선택",
+      "ok": true,
+      "detail": "3 / 3"
+    },
+    {
+      "name": "모바일 셀프 체크 선택 상태 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-article-check-mobile.png"
+    },
+    {
+      "name": "모바일 하단 CTA 카드 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-article-cta-mobile.png"
+    },
+    {
+      "name": "하단 CTA 링크 규격",
+      "ok": true,
+      "detail": "https://paljagochi.com/ask?q=love-reunion&utm_source=gomin_mag&utm_medium=article&utm_content=love-reunion"
+    },
+    {
+      "name": "읽기 진행률 바",
+      "ok": true,
+      "detail": "79.6%"
+    },
+    {
+      "name": "다크 모드 토글",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 다크 모드 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-article-mobile-dark.png"
+    },
+    {
+      "name": "데스크톱 전체 페이지 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-desktop.png (1267KB)"
+    },
+    {
+      "name": "데스크톱 첫 화면(1280×900) 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-desktop-fold.png"
+    },
+    {
+      "name": "데스크톱 다크 모드 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-desktop-dark.png"
+    },
+    {
+      "name": "데스크톱 글 첫 화면 스크린샷",
+      "ok": true,
+      "detail": "/workspace/downloads/saju-mag-preview-article-desktop.png"
+    },
+    {
+      "name": "데스크톱 목차 고정(sticky)",
+      "ok": true,
+      "detail": "top=88px"
+    },
+    {
+      "name": "가로 넘침 없음",
+      "ok": true,
+      "detail": "전 페이지 × 6개 폭(360~1280)"
+    },
+    {
+      "name": "기본 접근성 (alt/버튼·링크 이름/h1)",
+      "ok": true,
+      "detail": "{\"imgsWithoutAlt\":0,\"buttonsNoName\":0,\"linksNoName\":0,\"smallTapTargets\":17,\"h1\":1,\"lang\":\"ko\",\"inlineSvgs\":33}"
+    },
+    {
+      "name": "브라우저 콘솔 오류 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "실패한 네트워크 요청 없음",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "overflows": [],
+  "errors": [],
+  "warnings": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "summary": {
+    "ok": true,
+    "checksPassed": 26,
+    "errors": 0,
+    "pagesChecked": 8,
+    "widths": [
+      360,
+      390,
+      430,
+      768,
+      1024,
+      1280
+    ],
+    "articles": [
+      "love-reunion",
+      "work-change",
+      "money-leak",
+      "move-house",
+      "people-friend",
+      "health-burnout"
+    ]
+  }
+}

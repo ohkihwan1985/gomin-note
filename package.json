@@ -1,0 +1,16 @@
+{
+  "name": "gomin-note-magazine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "고민노트 — 밤 11시 연애·이직·돈 타이밍 매거진 (팔자고치 유입용 정적 사이트)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "og": "node scripts/make-og.mjs",
+    "validate": "node scripts/validate.mjs",
+    "serve": "node scripts/serve.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "check": "node scripts/validate.mjs && node scripts/screenshot.mjs",
+    "all": "node scripts/build.mjs && node scripts/validate.mjs && node scripts/screenshot.mjs"
+  }
+}
