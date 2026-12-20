@@ -8,8 +8,12 @@ import loveConfess from './love-confess.mjs';
 import workQuit from './work-quit.mjs';
 import healthSleep from './health-sleep.mjs';
 import peopleFamily from './people-family.mjs';
+import loveNew from './love-new.mjs';
+import moneySide from './money-side.mjs';
+import peopleClub from './people-club.mjs';
+import healthGym from './health-gym.mjs';
 
-export const articles = [loveReunion, workChange, moneyLeak, moveHouse, peopleFriend, healthBurnout, loveConfess, workQuit, healthSleep, peopleFamily].sort(
+export const articles = [loveReunion, workChange, moneyLeak, moveHouse, peopleFriend, healthBurnout, loveConfess, workQuit, healthSleep, peopleFamily, loveNew, moneySide, peopleClub, healthGym].sort(
   (a, b) => a.rank - b.rank,
 );
 
