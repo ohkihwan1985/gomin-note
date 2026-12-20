@@ -177,7 +177,7 @@ async function main() {
   ok('모바일 하단 CTA 카드 스크린샷', ctaShot);
 
   const ctaBottomHref = await mp.getAttribute('.cta-card--bottom .cta-btn', 'href');
-  const expected = `https://paljagochi.com/ask?q=love-reunion&utm_source=gomin_mag&utm_medium=article&utm_content=love-reunion`;
+  const expected = `https://paljagochi.com/ask?q=love-reunion&utm_source=gomin_note&utm_medium=article&utm_content=love-reunion`;
   if (ctaBottomHref === expected) ok('하단 CTA 링크 규격', ctaBottomHref);
   else bad('하단 CTA 링크 규격', `${ctaBottomHref}`);
 
