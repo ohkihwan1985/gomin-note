@@ -703,7 +703,7 @@ ${lines}
 
 ## 팔자고치 연결
 - 상담소: ${site.brandUrl}/
-- 각 글의 CTA는 ${paljagochi.origin}/ask?q=<고민 id>&utm_source=gomin_mag&utm_medium=article&utm_content=<slug> 형식으로 연결됩니다.
+- 각 글의 CTA는 ${paljagochi.origin}/ask?q=<고민 id>&utm_source=gomin_note&utm_medium=article&utm_content=<slug> 형식으로 연결됩니다.
 `;
 }
 

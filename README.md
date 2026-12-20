@@ -10,7 +10,7 @@
 | 글 수 | 14편 (12/18 6편 + 12/20 8편) |
 | GA4 | `G-RJ2HZSKMZT` — 팔자고치와 **같은 속성** (`allow_google_signals: false`) |
 | 검색 등록 | 구글·네이버 소유 확인 메타, IndexNow 키 파일(`01e6da93….txt`) 있음 |
-| 팔자고치 꼬리표 | `utm_source=gomin_mag` · `utm_medium=article` · `utm_content=<slug>` |
+| 팔자고치 꼬리표 | `utm_source=gomin_note` · `utm_medium=article` · `utm_content=<slug>` |
 | 의존 패키지 | 없음 (Node 20+ 표준 모듈만). OG 이미지·스크린샷만 Playwright |
 
 사이트 주소는 `data/site.mjs`의 `origin`(또는 `SITE_ORIGIN` 환경변수) 한 곳에서 정하고, 다시 빌드하면
@@ -48,7 +48,7 @@ npm run all         # build → validate → screenshot
 ### CTA 주소 (모든 CTA 공통, 한 곳에서 만듦: `data/site.mjs` → `paljagochi.askUrl(id, slug)`)
 
 ```
-https://paljagochi.com/ask?q=<id>&utm_source=gomin_mag&utm_medium=article&utm_content=<slug>
+https://paljagochi.com/ask?q=<id>&utm_source=gomin_note&utm_medium=article&utm_content=<slug>
 ```
 
 - 팔자고치 쪽: `/ask?q=<id>`로 들어오면 `src/content/popularQuestions.ts`에서 그 id의 질문을 찾아 고민 칸을 채우고,
@@ -63,7 +63,7 @@ https://paljagochi.com/ask?q=<id>&utm_source=gomin_mag&utm_medium=article&utm_co
 
 ### 측정에서 보이는 것 / 안 보이는 것
 
-- 팔자고치 회원 기록(`pj_src` 쿠키)에는 `gomin_mag`만 남습니다 → "고민노트에서 왔다"까지.
+- 팔자고치 회원 기록(`pj_src` 쿠키)에는 `gomin_note`만 남습니다 → "고민노트에서 왔다"까지.
 - 어느 글에서 왔는지(`utm_content`)는 **GA4에서만** 보입니다.
 - 고민노트 안에서 CTA 클릭 이벤트는 따로 보내지 않습니다. 클릭 수는 팔자고치 도착 수로 봅니다.
 
@@ -131,14 +131,14 @@ gomin-note/
 ## 7. 검증 기록
 
 - 2026-12-20 `npm run build` → `npm run validate`: **통과** — 페이지 16개, 오류 0, 경고 0, 글 14편. 새로 빌드한 결과가 커밋된 파일과 같음(줄바꿈만 다름).
-- 2026-12-20 운영 확인: 홈·글·sitemap 200, 홈 글 카드 14개, 홈의 팔자고치 링크 18개 모두 `utm_source=gomin_mag`.
+- 2026-12-20 운영 확인: 홈·글·sitemap 200, 홈 글 카드 14개, 홈의 팔자고치 링크 18개 모두 `utm_source=gomin_note`.
   `README.md`·`data/`·`package.json`은 운영 주소에서 열리지 않음(404).
 - 화면 QA(`npm run screenshot`)는 첫 6편 기준 2026-12-18 기록만 있음(체크 26건 통과). 14편으로는 다시 돌리지 않았습니다.
 
 ## 8. 아직 안 해 본 것
 
 1. 실제 폰(인스타·카톡 안 브라우저)에서 고민노트 글 → 팔자고치 → 답까지 가 보기.
-2. GA4에 `utm_source=gomin_mag` 방문·글별 `utm_content`가 실제로 찍히는지 보기.
+2. GA4에 `utm_source=gomin_note` 방문·글별 `utm_content`가 실제로 찍히는지 보기.
 3. 구글 서치 콘솔·네이버 서치어드바이저에 sitemap 제출 여부 확인(소유 확인 메타만 저장소에서 확인함).
 4. 14편 기준 화면 QA(`npm run screenshot`) 다시 돌리기.
 5. 문의 채널(운영자 메일) — 아직 없음, 브랜드 링크만.

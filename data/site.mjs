@@ -50,10 +50,10 @@ export const paljagochi = {
   topicPath: (id) => `/q/${id}`,
   /**
    * 모든 CTA 링크의 단일 출처.
-   * paljagochi PR #1의 /ask?q=<id> 흐름 + GA4 UTM(gomin_mag / article / <slug>)과 정확히 맞물린다.
+   * paljagochi PR #1의 /ask?q=<id> 흐름 + GA4 UTM(gomin_note / article / <slug>)과 정확히 맞물린다.
    */
   askUrl: (id, slug) =>
-    `https://paljagochi.com/ask?q=${encodeURIComponent(id)}&utm_source=gomin_mag&utm_medium=article&utm_content=${encodeURIComponent(slug)}`,
+    `https://paljagochi.com/ask?q=${encodeURIComponent(id)}&utm_source=gomin_note&utm_medium=article&utm_content=${encodeURIComponent(slug)}`,
 };
 
 export const categories = [

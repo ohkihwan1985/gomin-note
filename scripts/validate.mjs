@@ -360,7 +360,7 @@ for (const [rel, html] of htmlCache) {
     const um = u.searchParams.get('utm_medium');
     const uc = u.searchParams.get('utm_content');
     if (!q || !allowedQids.has(q)) fail(`${rel}: CTA의 q 값이 승인된 14개 고민이 아니에요 → ${href}`);
-    if (us !== 'gomin_mag') fail(`${rel}: utm_source가 gomin_mag가 아니에요 → ${href}`);
+    if (us !== 'gomin_note') fail(`${rel}: utm_source가 gomin_note가 아니에요 → ${href}`);
     if (um !== 'article') fail(`${rel}: utm_medium이 article이 아니에요 → ${href}`);
     if (!uc || !slugSet.has(uc)) fail(`${rel}: utm_content가 글 slug가 아니에요 → ${href}`);
     if (q && uc && slugById[q] !== uc) fail(`${rel}: q(${q})와 utm_content(${uc})가 1:1로 맞지 않아요.`);
@@ -427,7 +427,7 @@ for (const [rel, html] of htmlCache) {
   if (/undefined/.test(visibleHtml)) fail(`${rel}: "undefined" 문자열이 본문에 보여요.`);
 
   // 필수 CTA URL 패턴이 문서에 하나 이상 있는지 (href 안의 &amp; 는 & 로 되돌려 확인)
-  if (!is404 && !/https:\/\/paljagochi\.com\/ask\?q=[a-z-]+&utm_source=gomin_mag&utm_medium=article&utm_content=[a-z-]+/.test(html.replace(/&amp;/g, '&'))) {
+  if (!is404 && !/https:\/\/paljagochi\.com\/ask\?q=[a-z-]+&utm_source=gomin_note&utm_medium=article&utm_content=[a-z-]+/.test(html.replace(/&amp;/g, '&'))) {
     fail(`${rel}: 규격 CTA URL이 문서에 없어요.`);
   }
 }
